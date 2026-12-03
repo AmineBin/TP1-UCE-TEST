@@ -1,7 +1,7 @@
 import pytest
 import struct
 
-from triangulator import (
+from binary import (
     encode_pointset,
     decode_pointset,
     encode_triangles,
