@@ -3,9 +3,11 @@ import random
 import pytest
 
 from triangulator import (
+    create_triangle
+)
+from binary import (
     encode_pointset,
     decode_pointset,
-    create_triangle
 )
 
 # Test le temps de conversion binaire avec un petit pointset
