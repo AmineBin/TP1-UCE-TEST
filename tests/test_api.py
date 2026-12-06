@@ -3,10 +3,10 @@ import uuid
 import urllib.error
 
 from unittest.mock import patch
-from binary import (
-    app, 
+from binary import ( 
     decode_triangles
 )
+from app import app
 
 def create_pointset(points):
     data = struct.pack("<I", len(points))
@@ -16,7 +16,7 @@ def create_pointset(points):
 
 # Code 200
 # Test le cas où la triangulation est créée correctement
-@patch("binary.fetch_pointset")
+@patch("app.fetch_pointset")
 def test_triangle_created(mock_fetch):
     points = [(0, 0), (1, 0), (0, 1)]
     mock_fetch.return_value = create_pointset(points)
@@ -44,7 +44,7 @@ def test_invalid_uuid():
 
 # Code 404
 # Test le cas où le pointset n'est pas trouvé
-@patch("binary.fetch_pointset")
+@patch("app.fetch_pointset")
 def test_no_pointset(mock_fetch):
     mock_fetch.side_effect = urllib.error.HTTPError("", 404, "", None, None)
     client = app.test_client()
@@ -59,7 +59,7 @@ def test_no_pointset(mock_fetch):
 
 # Code 500
 # Test le cas où le triangle n'est pas créé
-@patch("binary.fetch_pointset")
+@patch("app.fetch_pointset")
 def test_triangle_not_created(mock_fetch):
     points = [(0, 1), (1, 1), (2, 1)]
     mock_fetch.return_value = create_pointset(points)
@@ -74,7 +74,7 @@ def test_triangle_not_created(mock_fetch):
     assert "message" in data
 
 # Test le cas où il n'y a pas assez de points
-@patch("binary.fetch_pointset")
+@patch("app.fetch_pointset")
 def test_triangle_not_enough_points(mock_fetch):
     points = [(0, 0), (1, 1)]
     mock_fetch.return_value = create_pointset(points)
@@ -90,7 +90,7 @@ def test_triangle_not_enough_points(mock_fetch):
     assert "message" in data
 
 # Test le cas où le pointset est corrompu
-@patch("binary.fetch_pointset")
+@patch("app.fetch_pointset")
 def test_triangle_corrupted_pointset(mock_fetch):
     mock_fetch.return_value = b"\x01\x00\x00\x00\x00"
     client = app.test_client()
@@ -104,7 +104,7 @@ def test_triangle_corrupted_pointset(mock_fetch):
     assert "message" in data
 
 # Code 503
-@patch("binary.fetch_pointset")
+@patch("app.fetch_pointset")
 def test_triangle_not_available(mock_fetch):
     mock_fetch.side_effect = urllib.error.HTTPError("", 503, "", None, None)
     client = app.test_client()
@@ -118,7 +118,7 @@ def test_triangle_not_available(mock_fetch):
     assert "message" in data
 
 # Test le cas d'une erreur réseau pendant la communication
-@patch("binary.fetch_pointset")
+@patch("app.fetch_pointset")
 def test_pointset_manager_network_error(mock_fetch):
     mock_fetch.side_effect = urllib.error.URLError("Connection refused")
     client = app.test_client()
