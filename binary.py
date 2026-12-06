@@ -1,5 +1,6 @@
 import struct
 
+
 # Encoder un pointset en binaire
 def encode_pointset(points):
     if points is None:

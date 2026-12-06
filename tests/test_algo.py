@@ -2,12 +2,12 @@ import pytest
 
 from triangulator import (
     circumcircle,
+    create_triangle,
+    is_point_aligned,
     is_point_inside_circle,
     is_point_set_id_empty,
-    is_point_aligned,
-    create_triangle
 )
-    
+
 # Algo
 
 # -- TEST DU CERCLE --

@@ -1,9 +1,10 @@
-import uuid
 import urllib.error
+import uuid
 
 from flask import Flask, Response, jsonify
+
+from binary import decode_pointset, encode_triangles
 from triangulator import create_triangle
-from binary import encode_triangles, decode_pointset
 
 app = Flask(__name__)
 

@@ -1,12 +1,11 @@
 import struct
-import uuid
 import urllib.error
-
+import uuid
 from unittest.mock import patch
-from binary import ( 
-    decode_triangles
-)
+
 from app import app
+from binary import decode_triangles
+
 
 def create_pointset(points):
     data = struct.pack("<I", len(points))

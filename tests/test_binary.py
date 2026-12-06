@@ -1,12 +1,9 @@
-import pytest
 import struct
 
-from binary import (
-    encode_pointset,
-    decode_pointset,
-    encode_triangles,
-    decode_triangles
-)
+import pytest
+
+from binary import decode_pointset, decode_triangles, encode_pointset, encode_triangles
+
 
 # Vérifie si l'intégrité de la valeur binaire n'est pas compromise
 def test_binary_value_match():
