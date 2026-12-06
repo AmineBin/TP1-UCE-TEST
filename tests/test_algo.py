@@ -1,6 +1,7 @@
 import pytest
 
 from triangulator import (
+    circumcircle,
     is_point_inside_circle,
     is_point_set_id_empty,
     is_point_aligned,
@@ -76,6 +77,47 @@ def test_all_point_used():
         used_index.update(triangle)
 
     assert len(used_index) == len(points)
+
+def test_circumcircle():
+    center_x, center_y, radius = circumcircle(
+        (0, 0), (2, 0), (0, 2)
+    )
+
+    assert center_x == pytest.approx(1)
+    assert center_y == pytest.approx(1)
+    assert radius == pytest.approx(2 ** 0.5)
+
+def test_triangulation_with_interior_point():
+    points = [[0, 0], [2, 0], [2, 2], [0, 2], [1, 1]]
+
+    triangles = create_triangle(points)
+    used_indices = {index for triangle in triangles for index in triangle}
+
+    assert len(triangles) == 4
+    assert used_indices == set(range(len(points)))
+
+def test_triangulation_with_collinear_points_on_hull_edge():
+    points = [[0, 0], [1, 0], [2, 0], [2, 2], [0, 2]]
+
+    triangles = create_triangle(points)
+    used_indices = {index for triangle in triangles for index in triangle}
+
+    assert len(triangles) == 3
+    assert used_indices == set(range(len(points)))
+
+def test_triangulation_respects_delaunay_property():
+    points = [[0, 0], [2, 0], [2, 2], [0, 2], [1, 1]]
+
+    for triangle in create_triangle(points):
+        center_x, center_y, radius = circumcircle(
+            *(points[index] for index in triangle)
+        )
+
+        for index, (x, y) in enumerate(points):
+            if index not in triangle:
+                assert not is_point_inside_circle(
+                    x, y, radius, center_x, center_y
+                )
 
 # -- TEST CASSÉ VOLONTAIRE --
 
