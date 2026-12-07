@@ -53,6 +53,7 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def decode_pointset(data):
+    &#34;&#34;&#34;Décode un pointset au format binaire du projet.&#34;&#34;&#34;
     if len(data) &lt; 4:
         raise ValueError(&#34;Données trop courtes pour contenir le nombre de points&#34;)
 
@@ -70,7 +71,7 @@ el.replaceWith(d);
 
     return points</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Décode un pointset au format binaire du projet.</p></div>
 </dd>
 <dt id="binary.decode_triangles"><code class="name flex">
 <span>def <span class="ident">decode_triangles</span></span>(<span>data)</span>
@@ -81,6 +82,7 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def decode_triangles(data):
+    &#34;&#34;&#34;Décode les points et leurs triangles au format binaire du projet.&#34;&#34;&#34;
     if len(data) &lt; 4:
         raise ValueError(&#34;Données trop courtes pour contenir le nombre de points&#34;)
 
@@ -108,7 +110,7 @@ el.replaceWith(d);
 
     return points, triangles</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Décode les points et leurs triangles au format binaire du projet.</p></div>
 </dd>
 <dt id="binary.encode_pointset"><code class="name flex">
 <span>def <span class="ident">encode_pointset</span></span>(<span>points)</span>
@@ -119,6 +121,7 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def encode_pointset(points):
+    &#34;&#34;&#34;Encode un ensemble de points au format binaire du projet.&#34;&#34;&#34;
     if points is None:
         raise TypeError(&#34;Le pointset ne peut pas être None&#34;)
 
@@ -135,7 +138,7 @@ el.replaceWith(d);
         data.extend(struct.pack(&#34;&lt;ff&#34;, *coordinates))
     return bytes(data)</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Encode un ensemble de points au format binaire du projet.</p></div>
 </dd>
 <dt id="binary.encode_triangles"><code class="name flex">
 <span>def <span class="ident">encode_triangles</span></span>(<span>points, triangles)</span>
@@ -146,6 +149,7 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def encode_triangles(points, triangles):
+    &#34;&#34;&#34;Encode les points et leurs triangles au format binaire du projet.&#34;&#34;&#34;
     data = encode_pointset(points)
     data = bytearray(data)
     data.extend(struct.pack(&#34;&lt;I&#34;, len(triangles)))
@@ -163,7 +167,7 @@ el.replaceWith(d);
         data.extend(struct.pack(&#34;&lt;III&#34;, *triangle))
     return bytes(data)</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Encode les points et leurs triangles au format binaire du projet.</p></div>
 </dd>
 </dl>
 </section>

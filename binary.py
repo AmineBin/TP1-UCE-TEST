@@ -3,6 +3,7 @@ import struct
 
 # Encoder un pointset en binaire
 def encode_pointset(points):
+    """Encode un ensemble de points au format binaire du projet."""
     if points is None:
         raise TypeError("Le pointset ne peut pas être None")
 
@@ -20,6 +21,7 @@ def encode_pointset(points):
     return bytes(data)
 
 def decode_pointset(data):
+    """Décode un pointset au format binaire du projet."""
     if len(data) < 4:
         raise ValueError("Données trop courtes pour contenir le nombre de points")
 
@@ -39,6 +41,7 @@ def decode_pointset(data):
 
 # Encoder les triangles en binaire
 def encode_triangles(points, triangles):
+    """Encode les points et leurs triangles au format binaire du projet."""
     data = encode_pointset(points)
     data = bytearray(data)
     data.extend(struct.pack("<I", len(triangles)))
@@ -57,6 +60,7 @@ def encode_triangles(points, triangles):
     return bytes(data)
 
 def decode_triangles(data):
+    """Décode les points et leurs triangles au format binaire du projet."""
     if len(data) < 4:
         raise ValueError("Données trop courtes pour contenir le nombre de points")
 

@@ -53,9 +53,10 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def fetch_pointset(pointset_id):
+    &#34;&#34;&#34;Récupère les données binaires d&#39;un pointset.&#34;&#34;&#34;
     raise NotImplementedError(&#34;Client PointSetManager non implémenté&#34;)</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Récupère les données binaires d'un pointset.</p></div>
 </dd>
 <dt id="app.get_triangulation"><code class="name flex">
 <span>def <span class="ident">get_triangulation</span></span>(<span>pointset_id)</span>
@@ -67,6 +68,7 @@ el.replaceWith(d);
 </summary>
 <pre><code class="python">@app.get(&#34;/triangulation/&lt;pointset_id&gt;&#34;)
 def get_triangulation(pointset_id):
+    &#34;&#34;&#34;Récupère un pointset, calcule sa triangulation et la renvoie en binaire.&#34;&#34;&#34;
     try:
         uuid.UUID(pointset_id)
     except ValueError:
@@ -89,7 +91,7 @@ def get_triangulation(pointset_id):
 
     return Response(result, mimetype=&#34;application/octet-stream&#34;)</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Récupère un pointset, calcule sa triangulation et la renvoie en binaire.</p></div>
 </dd>
 </dl>
 </section>

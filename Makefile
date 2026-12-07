@@ -19,4 +19,4 @@ lint:
 	$(PYTHON) -m ruff check .
 
 doc:
-	$(PYTHON) -m pdoc --html --output-dir docs app binary triangulator
+	$(PYTHON) -m pdoc --html --force --output-dir docs app binary triangulator

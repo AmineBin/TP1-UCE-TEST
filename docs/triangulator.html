@@ -53,6 +53,7 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def circumcircle(p1, p2, p3):
+    &#34;&#34;&#34;Calcule le cercle circonscrit à trois points.&#34;&#34;&#34;
     ax, ay = p1
     bx, by = p2
     cx, cy = p3
@@ -69,7 +70,7 @@ el.replaceWith(d);
     radius = ((ax - center_x) ** 2 + (ay - center_y) ** 2) ** 0.5
     return center_x, center_y, radius</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Calcule le cercle circonscrit à trois points.</p></div>
 </dd>
 <dt id="triangulator.create_triangle"><code class="name flex">
 <span>def <span class="ident">create_triangle</span></span>(<span>points)</span>
@@ -80,6 +81,7 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def create_triangle(points):
+    &#34;&#34;&#34;Calcule la triangulation de Delaunay des points fournis.&#34;&#34;&#34;
     nb_points = len(points)
     if nb_points &lt; 3:
         raise ValueError(&#34;Il faut au moins 3 points&#34;)
@@ -131,7 +133,7 @@ el.replaceWith(d);
     # Retirer les triangles qui touchent le super-triangle
     return [triangle for triangle in triangles if max(triangle) &lt; nb_points]</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Calcule la triangulation de Delaunay des points fournis.</p></div>
 </dd>
 <dt id="triangulator.is_point_aligned"><code class="name flex">
 <span>def <span class="ident">is_point_aligned</span></span>(<span>p1, p2, p3)</span>
@@ -142,11 +144,12 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def is_point_aligned(p1, p2, p3):
+    &#34;&#34;&#34;Indique si trois points sont alignés.&#34;&#34;&#34;
     return (p2[1] - p1[1]) * (p3[0] - p2[0]) == (
         (p3[1] - p2[1]) * (p2[0] - p1[0])
     )</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Indique si trois points sont alignés.</p></div>
 </dd>
 <dt id="triangulator.is_point_inside_circle"><code class="name flex">
 <span>def <span class="ident">is_point_inside_circle</span></span>(<span>x, y, radius, cx, cy)</span>
@@ -157,9 +160,10 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def is_point_inside_circle(x, y, radius, cx, cy):
+    &#34;&#34;&#34;Indique si un point est strictement à l&#39;intérieur d&#39;un cercle.&#34;&#34;&#34;
     return (x - cx) ** 2 + (y - cy) ** 2 &lt; radius ** 2</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Indique si un point est strictement à l'intérieur d'un cercle.</p></div>
 </dd>
 <dt id="triangulator.is_point_set_id_empty"><code class="name flex">
 <span>def <span class="ident">is_point_set_id_empty</span></span>(<span>pointset_id)</span>
@@ -170,9 +174,10 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def is_point_set_id_empty(pointset_id):
+    &#34;&#34;&#34;Indique si un identifiant de pointset est absent.&#34;&#34;&#34;
     return pointset_id is None</code></pre>
 </details>
-<div class="desc"></div>
+<div class="desc"><p>Indique si un identifiant de pointset est absent.</p></div>
 </dd>
 </dl>
 </section>

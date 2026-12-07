@@ -9,10 +9,12 @@ from triangulator import create_triangle
 app = Flask(__name__)
 
 def fetch_pointset(pointset_id):
+    """Récupère les données binaires d'un pointset."""
     raise NotImplementedError("Client PointSetManager non implémenté")
 
 @app.get("/triangulation/<pointset_id>")
 def get_triangulation(pointset_id):
+    """Récupère un pointset, calcule sa triangulation et la renvoie en binaire."""
     try:
         uuid.UUID(pointset_id)
     except ValueError:

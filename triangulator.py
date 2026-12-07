@@ -1,18 +1,22 @@
 # Vérifie que le point est bien dans le cercle
 def is_point_inside_circle(x, y, radius, cx, cy):
+    """Indique si un point est strictement à l'intérieur d'un cercle."""
     return (x - cx) ** 2 + (y - cy) ** 2 < radius ** 2
 
 # Vérifie si le pointset id est vide
 def is_point_set_id_empty(pointset_id):
+    """Indique si un identifiant de pointset est absent."""
     return pointset_id is None
 
 # Vérifie si les points sont alignés
 def is_point_aligned(p1, p2, p3):
+    """Indique si trois points sont alignés."""
     return (p2[1] - p1[1]) * (p3[0] - p2[0]) == (
         (p3[1] - p2[1]) * (p2[0] - p1[0])
     )
 
 def circumcircle(p1, p2, p3):
+    """Calcule le cercle circonscrit à trois points."""
     ax, ay = p1
     bx, by = p2
     cx, cy = p3
@@ -31,6 +35,7 @@ def circumcircle(p1, p2, p3):
 
 # Crée un triangle à partir d'un ensemble de points
 def create_triangle(points):
+    """Calcule la triangulation de Delaunay des points fournis."""
     nb_points = len(points)
     if nb_points < 3:
         raise ValueError("Il faut au moins 3 points")
