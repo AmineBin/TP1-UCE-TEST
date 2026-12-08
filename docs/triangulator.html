@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="generator" content="pdoc3 0.11.6">
 <title>triangulator API documentation</title>
-<meta name="description" content="">
+<meta name="description" content="Fonctions géométriques et algorithme de triangulation de Delaunay.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
@@ -36,6 +36,7 @@ el.replaceWith(d);
 <h1 class="title">Module <code>triangulator</code></h1>
 </header>
 <section id="section-intro">
+<p>Fonctions géométriques et algorithme de triangulation de Delaunay.</p>
 </section>
 <section>
 </section>
@@ -53,24 +54,28 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def circumcircle(p1, p2, p3):
-    &#34;&#34;&#34;Calcule le cercle circonscrit à trois points.&#34;&#34;&#34;
+    &#34;&#34;&#34;Cercle circonscrit défini par trois points.&#34;&#34;&#34;
     ax, ay = p1
     bx, by = p2
     cx, cy = p3
 
     # Calculer le centre et le rayon du cercle circonscrit
     denominator = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
-    square_a = ax ** 2 + ay ** 2
-    square_b = bx ** 2 + by ** 2
-    square_c = cx ** 2 + cy ** 2
+    square_a = ax**2 + ay**2
+    square_b = bx**2 + by**2
+    square_c = cx**2 + cy**2
 
     # Calculer les coordonnées du centre et le rayon du cercle circonscrit
-    center_x = (square_a * (by - cy) + square_b * (cy - ay) + square_c * (ay - by)) / denominator
-    center_y = (square_a * (cx - bx) + square_b * (ax - cx) + square_c * (bx - ax)) / denominator
+    center_x = (
+        square_a * (by - cy) + square_b * (cy - ay) + square_c * (ay - by)
+    ) / denominator
+    center_y = (
+        square_a * (cx - bx) + square_b * (ax - cx) + square_c * (bx - ax)
+    ) / denominator
     radius = ((ax - center_x) ** 2 + (ay - center_y) ** 2) ** 0.5
     return center_x, center_y, radius</code></pre>
 </details>
-<div class="desc"><p>Calcule le cercle circonscrit à trois points.</p></div>
+<div class="desc"><p>Cercle circonscrit défini par trois points.</p></div>
 </dd>
 <dt id="triangulator.create_triangle"><code class="name flex">
 <span>def <span class="ident">create_triangle</span></span>(<span>points)</span>
@@ -81,7 +86,7 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def create_triangle(points):
-    &#34;&#34;&#34;Calcule la triangulation de Delaunay des points fournis.&#34;&#34;&#34;
+    &#34;&#34;&#34;Triangulation de Delaunay des points fournis.&#34;&#34;&#34;
     nb_points = len(points)
     if nb_points &lt; 3:
         raise ValueError(&#34;Il faut au moins 3 points&#34;)
@@ -89,7 +94,7 @@ el.replaceWith(d);
         raise ValueError(&#34;Points en double&#34;)
     if all(is_point_aligned(points[0], points[1], other) for other in points[2:]):
         raise ValueError(&#34;Tous les points sont alignés&#34;)
-    
+
     # Créer le super-triangle qui englobe tous les points (indices nb_points, +1, +2)
     all_x = [point[0] for point in points]
     all_y = [point[1] for point in points]
@@ -122,7 +127,8 @@ el.replaceWith(d);
         for index_a, index_b, index_c in invalid_triangles:
             all_edges += [(index_a, index_b), (index_b, index_c), (index_c, index_a)]
         hole_border = [
-            edge for edge in all_edges
+            edge
+            for edge in all_edges
             if all_edges.count(edge) + all_edges.count(edge[::-1]) == 1
         ]
 
@@ -133,7 +139,7 @@ el.replaceWith(d);
     # Retirer les triangles qui touchent le super-triangle
     return [triangle for triangle in triangles if max(triangle) &lt; nb_points]</code></pre>
 </details>
-<div class="desc"><p>Calcule la triangulation de Delaunay des points fournis.</p></div>
+<div class="desc"><p>Triangulation de Delaunay des points fournis.</p></div>
 </dd>
 <dt id="triangulator.is_point_aligned"><code class="name flex">
 <span>def <span class="ident">is_point_aligned</span></span>(<span>p1, p2, p3)</span>
@@ -145,9 +151,7 @@ el.replaceWith(d);
 </summary>
 <pre><code class="python">def is_point_aligned(p1, p2, p3):
     &#34;&#34;&#34;Indique si trois points sont alignés.&#34;&#34;&#34;
-    return (p2[1] - p1[1]) * (p3[0] - p2[0]) == (
-        (p3[1] - p2[1]) * (p2[0] - p1[0])
-    )</code></pre>
+    return (p2[1] - p1[1]) * (p3[0] - p2[0]) == ((p3[1] - p2[1]) * (p2[0] - p1[0]))</code></pre>
 </details>
 <div class="desc"><p>Indique si trois points sont alignés.</p></div>
 </dd>
@@ -161,7 +165,7 @@ el.replaceWith(d);
 </summary>
 <pre><code class="python">def is_point_inside_circle(x, y, radius, cx, cy):
     &#34;&#34;&#34;Indique si un point est strictement à l&#39;intérieur d&#39;un cercle.&#34;&#34;&#34;
-    return (x - cx) ** 2 + (y - cy) ** 2 &lt; radius ** 2</code></pre>
+    return (x - cx) ** 2 + (y - cy) ** 2 &lt; radius**2</code></pre>
 </details>
 <div class="desc"><p>Indique si un point est strictement à l'intérieur d'un cercle.</p></div>
 </dd>

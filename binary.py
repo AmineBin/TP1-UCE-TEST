@@ -1,3 +1,5 @@
+"""Encodage et décodage des structures binaires du projet."""
+
 import struct
 
 

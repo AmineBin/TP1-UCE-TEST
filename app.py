@@ -1,3 +1,5 @@
+"""Service HTTP de triangulation."""
+
 import urllib.error
 import uuid
 

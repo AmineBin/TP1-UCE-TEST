@@ -1,3 +1,5 @@
+"""Tests de performance des conversions binaires et de la triangulation."""
+
 import random
 import time
 
@@ -13,6 +15,7 @@ from triangulator import create_triangle
 # Test le temps de conversion binaire avec un petit pointset
 @pytest.mark.perf
 def test_perf_binary_conversion_small_set():
+    """Mesure des conversions binaires pour mille points."""
     # Génération de 1000 points
     random.seed(10)
     points = [
@@ -34,6 +37,7 @@ def test_perf_binary_conversion_small_set():
 # Test le temps de conversion binaire avec un pointset moyen
 @pytest.mark.perf
 def test_perf_binary_conversion_medium_set():
+    """Mesure des conversions binaires pour cinquante mille points."""
     # Génération de 50 000 points
     random.seed(10)
     points = [
@@ -55,6 +59,7 @@ def test_perf_binary_conversion_medium_set():
 # Test le temps de conversion binaire avec un grand pointset
 @pytest.mark.perf
 def test_perf_binary_conversion_large_set():
+    """Mesure des conversions binaires pour cent mille points."""
     # Génération de 100 000 points
     random.seed(10)
     points = [
@@ -77,6 +82,7 @@ def test_perf_binary_conversion_large_set():
 # Test le temps d'exécution de l'algorithme de triangulation
 @pytest.mark.perf
 def test_perf_triangulation_algorithm():
+    """Mesure de la triangulation pour mille points."""
     # Génération de 1 000 points aléatoires
     random.seed(10)
     points = [

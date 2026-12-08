@@ -1,3 +1,5 @@
+"""Fonctions géométriques et algorithme de triangulation de Delaunay."""
+
 # Vérifie que le point est bien dans le cercle
 def is_point_inside_circle(x, y, radius, cx, cy):
     """Indique si un point est strictement à l'intérieur d'un cercle."""
@@ -17,7 +19,7 @@ def is_point_aligned(p1, p2, p3):
 
 
 def circumcircle(p1, p2, p3):
-    """Calcule le cercle circonscrit à trois points."""
+    """Cercle circonscrit défini par trois points."""
     ax, ay = p1
     bx, by = p2
     cx, cy = p3
@@ -41,7 +43,7 @@ def circumcircle(p1, p2, p3):
 
 # Crée un triangle à partir d'un ensemble de points
 def create_triangle(points):
-    """Calcule la triangulation de Delaunay des points fournis."""
+    """Triangulation de Delaunay des points fournis."""
     nb_points = len(points)
     if nb_points < 3:
         raise ValueError("Il faut au moins 3 points")
