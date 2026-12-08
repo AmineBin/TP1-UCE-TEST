@@ -29,6 +29,7 @@ def test_triangle_created(mock_fetch):
     reponse = client.get(f"/triangulation/{uuid.uuid4()}")
 
     assert reponse.status_code == 200
+    assert reponse.headers["Content-Type"] == "application/octet-stream"
 
     _, triangles = decode_triangles(reponse.data)
     assert len(triangles) == 1
