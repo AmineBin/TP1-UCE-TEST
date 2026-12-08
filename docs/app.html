@@ -54,10 +54,12 @@ el.replaceWith(d);
 <span>Expand source code</span>
 </summary>
 <pre><code class="python">def fetch_pointset(pointset_id):
-    &#34;&#34;&#34;Récupère les données binaires d&#39;un pointset.&#34;&#34;&#34;
-    raise NotImplementedError(&#34;Client PointSetManager non implémenté&#34;)</code></pre>
+    &#34;&#34;&#34;Récupère les données binaires d&#39;un pointset auprès du PointSetManager.&#34;&#34;&#34;
+    url = f&#34;{POINT_SET_MANAGER_URL}/pointset/{pointset_id}&#34;
+    with urllib.request.urlopen(url, timeout=5) as response:
+        return response.read()</code></pre>
 </details>
-<div class="desc"><p>Récupère les données binaires d'un pointset.</p></div>
+<div class="desc"><p>Récupère les données binaires d'un pointset auprès du PointSetManager.</p></div>
 </dd>
 <dt id="app.get_triangulation"><code class="name flex">
 <span>def <span class="ident">get_triangulation</span></span>(<span>pointset_id)</span>
@@ -73,7 +75,7 @@ def get_triangulation(pointset_id):
     try:
         uuid.UUID(pointset_id)
     except ValueError:
-        return jsonify(code=400, message=&#34;Identifiant invalide&#34;), 400
+        return jsonify(code=&#34;INVALID_ID&#34;, message=&#34;Identifiant invalide&#34;), 400
 
     try:
         points = decode_pointset(fetch_pointset(pointset_id))
@@ -81,14 +83,29 @@ def get_triangulation(pointset_id):
         result = encode_triangles(points, triangles)
     except urllib.error.HTTPError as error:
         if error.code == 404:
-            return jsonify(code=404, message=&#34;PointSet introuvable&#34;), 404
+            return jsonify(code=&#34;NOT_FOUND&#34;, message=&#34;PointSet introuvable&#34;), 404
         if error.code == 503:
-            return jsonify(code=503, message=&#34;Service indisponible&#34;), 503
-        return jsonify(code=500, message=&#34;Erreur du service externe&#34;), 500
+            return (
+                jsonify(code=&#34;SERVICE_UNAVAILABLE&#34;, message=&#34;Service indisponible&#34;),
+                503,
+            )
+        return (
+            jsonify(code=&#34;INTERNAL_ERROR&#34;, message=&#34;Erreur du service externe&#34;),
+            500,
+        )
     except urllib.error.URLError:
-        return jsonify(code=503, message=&#34;Erreur de communication&#34;), 503
+        return (
+            jsonify(code=&#34;SERVICE_UNAVAILABLE&#34;, message=&#34;Erreur de communication&#34;),
+            503,
+        )
     except (ValueError, TypeError):
-        return jsonify(code=500, message=&#34;Impossible de trianguler le PointSet&#34;), 500
+        return (
+            jsonify(
+                code=&#34;TRIANGULATION_FAILED&#34;,
+                message=&#34;Impossible de trianguler le PointSet&#34;,
+            ),
+            500,
+        )
 
     return Response(result, mimetype=&#34;application/octet-stream&#34;)</code></pre>
 </details>

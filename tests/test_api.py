@@ -5,7 +5,7 @@ import urllib.error
 import uuid
 from unittest.mock import patch
 
-from app import app
+from app import app, fetch_pointset
 from binary import decode_triangles
 
 
@@ -46,6 +46,7 @@ def test_invalid_uuid():
 
     data = reponse.get_json()
     assert "code" in data
+    assert isinstance(data["code"], str)
     assert "message" in data
 
 
@@ -63,6 +64,7 @@ def test_no_pointset(mock_fetch):
 
     data = reponse.get_json()
     assert "code" in data
+    assert isinstance(data["code"], str)
     assert "message" in data
 
 
@@ -81,6 +83,7 @@ def test_triangle_not_created(mock_fetch):
 
     data = reponse.get_json()
     assert "code" in data
+    assert isinstance(data["code"], str)
     assert "message" in data
 
 
@@ -99,6 +102,7 @@ def test_triangle_not_enough_points(mock_fetch):
 
     data = reponse.get_json()
     assert "code" in data
+    assert isinstance(data["code"], str)
     assert "message" in data
 
 
@@ -115,6 +119,7 @@ def test_triangle_corrupted_pointset(mock_fetch):
 
     data = reponse.get_json()
     assert "code" in data
+    assert isinstance(data["code"], str)
     assert "message" in data
 
 
@@ -128,7 +133,7 @@ def test_unexpected_http_error_returns_500(mock_fetch):
     response = client.get(f"/triangulation/{uuid.uuid4()}")
 
     assert response.status_code == 500
-    assert response.get_json()["code"] == 500
+    assert response.get_json()["code"] == "INTERNAL_ERROR"
 
 
 # Code 503
@@ -144,6 +149,7 @@ def test_triangle_not_available(mock_fetch):
 
     data = reponse.get_json()
     assert "code" in data
+    assert isinstance(data["code"], str)
     assert "message" in data
 
 
@@ -161,6 +167,16 @@ def test_pointset_manager_network_error(mock_fetch):
 
     data = reponse.get_json()
     assert "code" in data
+    assert isinstance(data["code"], str)
     assert "message" in data
 
 
+@patch("app.urllib.request.urlopen")
+def test_fetch_pointset(mock_urlopen):
+    """Le client renvoie les octets reçus du PointSetManager simulé."""
+    mock_urlopen.return_value.__enter__.return_value.read.return_value = b"donnees"
+
+    assert fetch_pointset("abc") == b"donnees"
+
+    url = mock_urlopen.call_args[0][0]
+    assert url.endswith("/pointset/abc")
