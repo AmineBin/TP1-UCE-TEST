@@ -20,6 +20,7 @@ def encode_pointset(points):
         data.extend(struct.pack("<ff", *coordinates))
     return bytes(data)
 
+
 def decode_pointset(data):
     """Décode un pointset au format binaire du projet."""
     if len(data) < 4:
@@ -29,15 +30,18 @@ def decode_pointset(data):
     expected_length = 4 + nb_points * 8
 
     if len(data) != expected_length:
-        raise ValueError("Données de longueur incorrecte pour le nombre de points spécifié")
+        raise ValueError(
+            "Données de longueur incorrecte pour le nombre de points spécifié"
+        )
 
     points = []
     for i in range(nb_points):
         offset = 4 + i * 8
-        x, y = struct.unpack("<ff", data[offset:offset + 8])
+        x, y = struct.unpack("<ff", data[offset : offset + 8])
         points.append((x, y))
 
     return points
+
 
 # Encoder les triangles en binaire
 def encode_triangles(points, triangles):
@@ -59,6 +63,7 @@ def encode_triangles(points, triangles):
         data.extend(struct.pack("<III", *triangle))
     return bytes(data)
 
+
 def decode_triangles(data):
     """Décode les points et leurs triangles au format binaire du projet."""
     if len(data) < 4:
@@ -71,17 +76,19 @@ def decode_triangles(data):
         raise ValueError("Données trop courtes pour contenir le nombre de triangles")
 
     points = decode_pointset(data[:points_end])
-    nb_triangles = struct.unpack("<I", data[points_end:points_end + 4])[0]
+    nb_triangles = struct.unpack("<I", data[points_end : points_end + 4])[0]
     triangles_start = points_end + 4
     expected_length = triangles_start + nb_triangles * 12
 
     if len(data) != expected_length:
-        raise ValueError("Données de longueur incorrecte pour le nombre de triangles spécifié")
+        raise ValueError(
+            "Données de longueur incorrecte pour le nombre de triangles spécifié"
+        )
 
     triangles = []
     for i in range(nb_triangles):
         triangle_offset = triangles_start + i * 12
-        triangle = struct.unpack("<III", data[triangle_offset:triangle_offset + 12])
+        triangle = struct.unpack("<III", data[triangle_offset : triangle_offset + 12])
         if any(index >= nb_points for index in triangle):
             raise ValueError("Les indices doivent référencer des points existants")
         triangles.append(triangle)

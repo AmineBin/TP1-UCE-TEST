@@ -13,6 +13,7 @@ def create_pointset(points):
         data += struct.pack("<ff", x, y)
     return data
 
+
 # Code 200
 # Test le cas où la triangulation est créée correctement
 @patch("app.fetch_pointset")
@@ -28,6 +29,7 @@ def test_triangle_created(mock_fetch):
     _, triangles = decode_triangles(reponse.data)
     assert len(triangles) == 1
 
+
 # Code 400
 # Test le cas où l'identifiant UUID est invalide
 def test_invalid_uuid():
@@ -40,6 +42,7 @@ def test_invalid_uuid():
     data = reponse.get_json()
     assert "code" in data
     assert "message" in data
+
 
 # Code 404
 # Test le cas où le pointset n'est pas trouvé
@@ -56,6 +59,7 @@ def test_no_pointset(mock_fetch):
     assert "code" in data
     assert "message" in data
 
+
 # Code 500
 # Test le cas où le triangle n'est pas créé
 @patch("app.fetch_pointset")
@@ -63,7 +67,7 @@ def test_triangle_not_created(mock_fetch):
     points = [(0, 1), (1, 1), (2, 1)]
     mock_fetch.return_value = create_pointset(points)
     client = app.test_client()
-    
+
     reponse = client.get(f"/triangulation/{uuid.uuid4()}")
 
     assert reponse.status_code == 500
@@ -72,13 +76,14 @@ def test_triangle_not_created(mock_fetch):
     assert "code" in data
     assert "message" in data
 
+
 # Test le cas où il n'y a pas assez de points
 @patch("app.fetch_pointset")
 def test_triangle_not_enough_points(mock_fetch):
     points = [(0, 0), (1, 1)]
     mock_fetch.return_value = create_pointset(points)
     client = app.test_client()
-    
+
     reponse = client.get(f"/triangulation/{uuid.uuid4()}")
 
     assert reponse.status_code == 500
@@ -88,12 +93,13 @@ def test_triangle_not_enough_points(mock_fetch):
     assert "code" in data
     assert "message" in data
 
+
 # Test le cas où le pointset est corrompu
 @patch("app.fetch_pointset")
 def test_triangle_corrupted_pointset(mock_fetch):
     mock_fetch.return_value = b"\x01\x00\x00\x00\x00"
     client = app.test_client()
-    
+
     reponse = client.get(f"/triangulation/{uuid.uuid4()}")
 
     assert reponse.status_code == 500
@@ -102,19 +108,21 @@ def test_triangle_corrupted_pointset(mock_fetch):
     assert "code" in data
     assert "message" in data
 
+
 # Code 503
 @patch("app.fetch_pointset")
 def test_triangle_not_available(mock_fetch):
     mock_fetch.side_effect = urllib.error.HTTPError("", 503, "", None, None)
     client = app.test_client()
-   
+
     reponse = client.get(f"/triangulation/{uuid.uuid4()}")
-   
+
     assert reponse.status_code == 503
 
     data = reponse.get_json()
     assert "code" in data
     assert "message" in data
+
 
 # Test le cas d'une erreur réseau pendant la communication
 @patch("app.fetch_pointset")
