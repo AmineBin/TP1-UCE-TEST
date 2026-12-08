@@ -6,12 +6,6 @@ def is_point_inside_circle(x, y, radius, cx, cy):
     return (x - cx) ** 2 + (y - cy) ** 2 < radius**2
 
 
-# Vérifie si le pointset id est vide
-def is_point_set_id_empty(pointset_id):
-    """Indique si un identifiant de pointset est absent."""
-    return pointset_id is None
-
-
 # Vérifie si les points sont alignés
 def is_point_aligned(p1, p2, p3):
     """Indique si trois points sont alignés."""

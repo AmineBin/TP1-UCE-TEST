@@ -7,7 +7,6 @@ from triangulator import (
     create_triangle,
     is_point_aligned,
     is_point_inside_circle,
-    is_point_set_id_empty,
 )
 
 # Algo
@@ -36,12 +35,6 @@ def test_point_exactly_on_circle_boundary():
 def test_point_inside_circle_negative_coords():
     """Cas où les coordonnées du point et du centre sont négatives."""
     assert is_point_inside_circle(-5, -5, 2, -4, -4)
-
-
-# Test le cas où l'identifiant du point est vide
-def test_point_set_id_empty():
-    """Cas où l'identifiant du pointset est absent."""
-    assert is_point_set_id_empty(None)
 
 
 # -- TEST ALLIGNEMENT --
