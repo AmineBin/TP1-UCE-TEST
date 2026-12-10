@@ -173,11 +173,17 @@ def test_pointset_manager_network_error(mock_fetch):
 
 
 @patch("app.urllib.request.urlopen")
-def test_fetch_pointset(mock_urlopen):
+def test_fetch_pointset_returns_response_bytes(mock_urlopen):
     """Le client renvoie les octets reçus du PointSetManager simulé."""
     mock_urlopen.return_value.__enter__.return_value.read.return_value = b"donnees"
 
     assert fetch_pointset("abc") == b"donnees"
+
+
+@patch("app.urllib.request.urlopen")
+def test_fetch_pointset_uses_pointset_url(mock_urlopen):
+    """Le client demande le pointset correspondant à son identifiant."""
+    fetch_pointset("abc")
 
     url = mock_urlopen.call_args[0][0]
     assert url.endswith("/pointset/abc")

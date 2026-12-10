@@ -6,7 +6,7 @@
 
 Le choix de l'algorithme de Delaunay m'a donné un critère concret pour valider la triangulation, pas seulement le nombre de triangles. Par exemple, j'ai vérifié la propriété de Delaunay (aucun point dans le cercle circonscrit) ainsi que des cas limites comme les points doublons, les points intérieurs ou les points alignés. J'ai aussi séparé les tests de géométrie, du format binaire et de l'API : pour le binaire, les tests de round-trip et les cas invalides (données trop courtes/longues, indices hors limites, triangle mal formé) m'ont permis de sécuriser le format ; pour l'API, le mock du `PointSetManager` m'a permis de vérifier les réponses attendues (200, 400, 404, 500, 503) sans dépendre du service externe.
 
-`ruff` et la mesure de couverture m'ont servi de garde-fous pour garder un code propre. La couverture atteint 100 % sur les modules principaux (51 tests unitaires), mais je l'ai surtout utilisée comme indicateur : l'intérêt venait des cas limites et des erreurs vérifiées, pas du chiffre seul. Les tests de performance, séparés avec le marqueur `perf`, m'ont aussi permis de mesurer l'encodage/décodage et la triangulation sur plusieurs tailles sans alourdir les tests unitaires.
+`ruff` et la mesure de couverture m'ont servi de garde-fous pour garder un code propre. La couverture atteint 100 % sur les modules principaux (52 tests unitaires), mais je l'ai surtout utilisée comme indicateur : l'intérêt venait des cas limites et des erreurs vérifiées, pas du chiffre seul. Les tests de performance, séparés avec le marqueur `perf`, m'ont aussi permis de mesurer l'encodage/décodage et la triangulation sur plusieurs tailles sans alourdir les tests unitaires.
 
 ## Difficultés rencontrées
 
